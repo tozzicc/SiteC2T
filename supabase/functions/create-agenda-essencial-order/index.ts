@@ -71,9 +71,9 @@ Deno.serve(async request=>{
     external_reference:reference,description:'Agenda Essencial — assinatura anual',
     payer:{email},items:[{title:'Agenda Essencial — 12 meses',description:'Assinatura anual do sistema Agenda Essencial',quantity:1,unit_price:PRICE}],
     config:{online:{
-      success_url:callback('/agenda-essencial/pagamento/sucesso'),
-      failure_url:callback('/agenda-essencial/pagamento/recusado'),
-      pending_url:callback('/agenda-essencial/pagamento/pendente'),auto_return:'approved'
+      success_url:callback('/agenda-essencial/pagamento/sucesso?ref='+encodeURIComponent(reference)),
+      failure_url:callback('/agenda-essencial/pagamento/recusado?ref='+encodeURIComponent(reference)),
+      pending_url:callback('/agenda-essencial/pagamento/pendente?ref='+encodeURIComponent(reference)),auto_return:'approved'
     }}
   }
   let res:Response
