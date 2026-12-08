@@ -18,7 +18,7 @@ const contact = `${getContactUrl('Agenda')}&mensagem=${encodeURIComponent(contac
 
 export function AgendaEssencialPage() {
   const [form, setForm] = useState({ tradeName: '', slug: '', email: '' })
-  const [key, setKey] = useState(() => crypto.randomUUID())
+  const [key] = useState(() => crypto.randomUUID())
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
   useEffect(() => setPageSeo('Agenda Essencial | C2T Tecnologia', 'Agenda Essencial: sistema de agendamento online para estabelecimentos, por R$ 99,90 ao ano, com teste de 15 dias.'), [])
