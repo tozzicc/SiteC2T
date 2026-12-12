@@ -2,7 +2,6 @@ import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Logo } from './Logo'
-import { ThemeToggle } from './ThemeToggle'
 
 const navItems = [['Início', 'inicio'], ['Soluções', 'solucoes'], ['Projetos', 'projetos'], ['Sobre', 'sobre'], ['Contato', 'contato']]
 
@@ -22,6 +21,6 @@ export function Header() {
     return () => observer.disconnect()
   }, [isHome])
 
-  const currentActive = isHome ? active : isSolutions ? 'solucoes' : isContact ? 'contato' : location.pathname.startsWith('/projetos') ? 'projetos' : ''
-  return <header className="site-header"><div className="container header-inner"><Logo /><nav className={open ? 'nav open' : 'nav'} aria-label="Navegação principal">{navItems.map(([label, id]) => <a key={id} className={currentActive === id ? 'active' : ''} href={id === 'solucoes' ? '/solucoes' : id === 'contato' ? '/contato' : isHome ? `#${id}` : `/#${id}`} onClick={() => setOpen(false)}>{label}</a>)}</nav><div className="header-actions"><ThemeToggle /><button type="button" className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? 'Fechar menu' : 'Abrir menu'} aria-expanded={open}>{open ? <X /> : <Menu />}</button></div></div></header>
+  const currentActive = isHome ? active : isSolutions ? 'solucoes' : isContact ? 'contato' : 'projetos'
+  return <header className="site-header"><div className="container header-inner"><Logo /><button type="button" className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? 'Fechar menu' : 'Abrir menu'} aria-expanded={open}>{open ? <X /> : <Menu />}</button><nav className={open ? 'nav open' : 'nav'} aria-label="Navegação principal">{navItems.map(([label, id]) => <a key={id} className={currentActive === id ? 'active' : ''} href={id === 'solucoes' ? '/solucoes' : id === 'contato' ? '/contato' : isHome ? `#${id}` : `/#${id}`} onClick={() => setOpen(false)}>{label}</a>)}</nav></div></header>
 }
