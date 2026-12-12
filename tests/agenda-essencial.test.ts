@@ -17,7 +17,7 @@ test('preço e termos são exibidos sem habilitar pagamentos por padrão',()=>{
   assert.match(page,/15 dias/)
   assert.match(page,/Até 3 profissionais/)
   assert.doesNotMatch(page, /Comprar agora/)
-  assert.match(page, /Pagar R\\$ 99,90/)
+  assert.ok(page.includes('Pagar R$ 99,90'))
   assert.match(page,/Testar demonstração/)
   assert.ok(page.includes('agenda-essencial-demo.vercel.app'))
   assert.doesNotMatch(page,/Solicitar contratação/)
