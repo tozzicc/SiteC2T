@@ -1,9 +1,21 @@
-import { useEffect, type ReactNode } from 'react'
-import { ThemeContext } from './ThemeContext'
-import { applyTheme } from './theme'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { applyTheme, getStoredTheme, saveTheme, type Theme } from './theme'
+import { ThemeContext, type ThemeContextValue } from './ThemeContext'
 
-/** Identidade visual original C2T: um tema institucional fixo, sem alternância. */
+/** Preserva a identidade escura do C2T por padrão; a escolha explícita do visitante prevalece. */
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  useEffect(() => { applyTheme('dark') }, [])
-  return <ThemeContext.Provider value={{ theme: 'dark', setTheme: () => {}, toggleTheme: () => {} }}>{children}</ThemeContext.Provider>
+  const [theme, setTheme] = useState<Theme>(() => getStoredTheme() ?? 'dark')
+  useEffect(() => { applyTheme(theme) }, [theme])
+
+  const value = useMemo<ThemeContextValue>(() => ({
+    theme,
+    setTheme: (nextTheme: Theme) => { setTheme(nextTheme); saveTheme(nextTheme) },
+    toggleTheme: () => setTheme((current) => {
+      const next = current === 'dark' ? 'light' : 'dark'
+      saveTheme(next)
+      return next
+    }),
+  }), [theme])
+
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }
