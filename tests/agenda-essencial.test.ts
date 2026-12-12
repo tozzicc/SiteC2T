@@ -18,10 +18,10 @@ test('preço e termos são exibidos sem habilitar pagamentos por padrão',()=>{
   assert.match(page,/Até 3 profissionais/)
   assert.match(page,/Comprar agora/)
   assert.match(page,/Testar demonstração/)
-  assert.match(page,/agenda-essencial-demo\\.vercel\\.app/)
+  assert.ok(page.includes('agenda-essencial-demo.vercel.app'))
   assert.doesNotMatch(page,/Solicitar contratação/)
   assert.match(read('src/pages/AgendaCheckoutPage.tsx'),/Pagamento em homologação/)
-  assert.match(read('src/App.tsx'),/path="\\/agenda-essencial\\/comprar"/)
+  assert.ok(read('src/App.tsx').includes('path="/agenda-essencial/comprar"'))
   assert.match(env,/VITE_AGENDA_ESSENCIAL_CHECKOUT_ENABLED=false/)
 })
 test('checkout tem preço fixo no servidor e não usa preço enviado pelo comprador',()=>{
