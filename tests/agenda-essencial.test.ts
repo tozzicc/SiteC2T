@@ -16,7 +16,12 @@ test('preço e termos são exibidos sem habilitar pagamentos por padrão',()=>{
   assert.match(page,/R\$ 99,90/)
   assert.match(page,/15 dias/)
   assert.match(page,/Até 3 profissionais/)
-  assert.match(page,/Solicitar contratação/)
+  assert.match(page,/Comprar agora/)
+  assert.match(page,/Testar demonstração/)
+  assert.match(page,/agenda-essencial-demo\\.vercel\\.app/)
+  assert.doesNotMatch(page,/Solicitar contratação/)
+  assert.match(read('src/pages/AgendaCheckoutPage.tsx'),/Pagamento em homologação/)
+  assert.match(read('src/App.tsx'),/path="\\/agenda-essencial\\/comprar"/)
   assert.match(env,/VITE_AGENDA_ESSENCIAL_CHECKOUT_ENABLED=false/)
 })
 test('checkout tem preço fixo no servidor e não usa preço enviado pelo comprador',()=>{
