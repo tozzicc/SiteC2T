@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { CalendarDays, Check, ArrowLeft, ArrowRight, ShieldCheck, Users, PlayCircle, CreditCard } from 'lucide-react'
+import { CalendarDays, Check, ArrowLeft, ShieldCheck, Users, PlayCircle, CreditCard } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { setPageSeo } from '../utils/seo'
 import { agendaCheckoutEnabled, startAgendaCheckout } from '../lib/agendaEssencialCheckout'
@@ -50,7 +50,6 @@ export function AgendaEssencialPage() {
         <p className="agenda-product-lead">Organize seu atendimento e deixe seus clientes agendarem online. Um sistema simples para o seu estabelecimento.</p>
         <div className="agenda-product-facts"><span><CalendarDays size={17} /> Agenda online</span><span><Users size={17} /> Gestão de clientes</span><span><ShieldCheck size={17} /> Acesso protegido</span></div>
         <div className="hero-actions">
-          <a className="button button-primary" href="#comprar"><CreditCard size={17} /> Comprar agora <ArrowRight size={17} /></a>
           <a className="button button-ghost" href={AGENDA_DEMO_URL} target="_blank" rel="noopener noreferrer"><PlayCircle size={18} /> Testar demonstração</a>
         </div>
       </div>
