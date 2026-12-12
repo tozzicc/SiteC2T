@@ -16,7 +16,6 @@ export function Header() {
   const [active, setActive] = useState('inicio')
 
   useEffect(() => {
-    setOpen(false)
     if (!isHome) return
     const sections = navItems.map(([, id]) => document.getElementById(id)).filter(Boolean) as HTMLElement[]
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && setActive(entry.target.id)), { rootMargin: '-30% 0px -60% 0px' })
