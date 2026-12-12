@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { readFileSync } from 'node:fs'
 import { applyTheme, getInitialTheme, getStoredTheme, getSystemTheme, saveTheme } from '../src/context/theme.ts'
 
 function installBrowser({ stored = null, systemLight = false, storageThrows = false } = {}) {
@@ -43,4 +44,23 @@ test('does not throw when localStorage is unavailable', () => {
   installBrowser({ storageThrows: true, systemLight: false })
   assert.equal(getStoredTheme(), null)
   assert.doesNotThrow(() => saveTheme('dark'))
+})
+
+test('restores theme toggle without changing the dark default', () => {
+  const provider = readFileSync(new URL('../src/context/ThemeProvider.tsx', import.meta.url), 'utf8')
+  const header = readFileSync(new URL('../src/components/Header.tsx', import.meta.url), 'utf8')
+  assert.ok(provider.includes("getStoredTheme() ?? 'dark'"))
+  assert.ok(provider.includes('saveTheme(next)'))
+  assert.ok(header.includes('<ThemeToggle />'))
+  assert.ok(header.includes('header-actions'))
+})
+
+test('light theme keeps the original dark-mode navigation and an unboxed logo', () => {
+  const css = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8')
+  const logo = readFileSync(new URL('../src/components/Logo.tsx', import.meta.url), 'utf8')
+  assert.ok(logo.includes('logo-transparent.svg'))
+  assert.ok(css.includes("html[data-theme='light'] .site-header .nav { background:transparent;"))
+  assert.ok(css.includes("html[data-theme='light'] .agenda-product-copy h1"))
+  assert.ok(css.includes("html[data-theme='light'] .agenda-purchase-card"))
+  assert.ok(css.includes('C2T — light mode editorial refinado'))
 })
