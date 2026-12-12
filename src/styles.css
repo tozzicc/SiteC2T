@@ -577,3 +577,30 @@ html[data-theme='light'] .admin-menu { color:#125a78; }
   .agenda-product-head,.agenda-purchase-layout { min-width:0; }
   .agenda-product-price,.agenda-purchase-card { min-width:0; }
 }
+
+
+/* Ajustes de contraste identificados pela auditoria visual em fundo claro. */
+html[data-theme='light'] .solutions-hero p,
+html[data-theme='light'] .contact-page-hero p,
+html[data-theme='light'] .contact-page p,
+html[data-theme='light'] .solution-card p,
+html[data-theme='light'] .not-found p,
+html[data-theme='light'] .project-hero-content p,
+html[data-theme='light'] .contact-item span,
+html[data-theme='light'] .service-block-head p,
+html[data-theme='light'] .catalog-empty,
+html[data-theme='light'] .pricing-purchase-note,
+html[data-theme='light'] .demo-credential > span,
+html[data-theme='light'] .project-demo-toggle,
+html[data-theme='light'] .contact-page .contact-options > p { color:#496779; }
+html[data-theme='light'] .pricing-consultation,
+html[data-theme='light'] .pricing-details summary,
+html[data-theme='light'] .service-cta,
+html[data-theme='light'] .project-detail-link,
+html[data-theme='light'] .text-link,
+html[data-theme='light'] .repository-link { color:#066b90; }
+html[data-theme='light'] .contact-options a,
+html[data-theme='light'] .contact-item strong,
+html[data-theme='light'] .privacy-content a { color:#145976; }
+html[data-theme='light'] .service-block h2,
+html[data-theme='light'] .solutions-hero h1 { color:#193a4c; }
