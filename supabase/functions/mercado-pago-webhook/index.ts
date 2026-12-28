@@ -33,6 +33,24 @@ async function providerOrder(orderId: string, accessToken: string) {
   return await result.json() as MercadoPagoOrder
 }
 
+async function c2tSignature(secret: string, timestamp: string, body: unknown) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
+  const signature = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${timestamp}.${JSON.stringify(body)}`))
+  return [...new Uint8Array(signature)].map((value) => value.toString(16).padStart(2, '0')).join('')
+}
+
+async function provisionGestaoOrder(attempt: Record<string, unknown>, order: MercadoPagoOrder) {
+  const endpoint = Deno.env.get('GESTAO_PROVISIONING_URL')?.trim() || ''
+  const secret = Deno.env.get('GESTAO_PROVISIONING_SECRET')?.trim() || ''
+  if (!endpoint || !secret) throw new Error('provisioning_not_configured')
+  const timestamp = String(Date.now())
+  const body = { providerOrderId: order.id, externalReference: order.external_reference, productCode: 'gestao-projetos-essencial', buyerEmail: attempt.buyer_email, amount: Number(attempt.amount), currency: 'BRL', paidAt: new Date().toISOString() }
+  const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-C2T-Timestamp': timestamp, 'X-C2T-Signature': await c2tSignature(secret, timestamp, body) }, body: JSON.stringify(body) })
+  const result = await response.json().catch(() => null) as Record<string, unknown> | null
+  if (!response.ok || !result?.processed) throw new Error('provisioning_failed')
+  return result
+}
+
 Deno.serve(async (request) => {
   if (request.method !== 'POST') return response({ error: 'method_not_allowed' }, 405)
   const secret = Deno.env.get('MERCADOPAGO_WEBHOOK_SECRET')
@@ -52,7 +70,7 @@ Deno.serve(async (request) => {
   try { order = await providerOrder(dataId, accessToken) } catch (error) { console.error('mercadopago_order_lookup_failed', error instanceof Error ? error.message : 'unknown'); return response({ error: 'provider_unavailable' }, 503) }
   if (order.id !== dataId || order.type !== 'online' || typeof order.external_reference !== 'string') return response({ error: 'provider_order_mismatch' }, 422)
   const supabase = createClient(supabaseUrl, serviceRoleKey, { auth: { persistSession: false, autoRefreshToken: false } })
-  const { data: attempt, error: lookupError } = await supabase.from('checkout_order_attempts').select('id,status,external_reference,amount,mercadopago_order_id').eq('mercadopago_order_id', dataId).eq('external_reference', order.external_reference).maybeSingle()
+  const { data: attempt, error: lookupError } = await supabase.from('checkout_order_attempts').select('id,status,external_reference,amount,buyer_email,project_id,mercadopago_order_id,provisioning_status,provisioning_link').eq('mercadopago_order_id', dataId).eq('external_reference', order.external_reference).maybeSingle()
   if (lookupError) return response({ error: 'database_unavailable' }, 503)
   if (!attempt) return response({ error: 'unknown_order' }, 404)
   if (order.currency !== 'BRL' || !amountEquals(order.total_amount, Number(attempt.amount)) || !amountEquals(order.total_paid_amount, Number(attempt.amount)) && mapOrderStatus(order) === 'approved') return response({ error: 'order_value_mismatch' }, 422)
@@ -62,5 +80,19 @@ Deno.serve(async (request) => {
   const values = { status: nextStatus, provider_status: typeof order.status === 'string' ? order.status : null, provider_status_detail: typeof order.status_detail === 'string' ? order.status_detail : null, last_verified_at: new Date().toISOString(), ...(nextStatus === 'approved' ? { payment_confirmed_at: new Date().toISOString() } : {}) }
   const { error: updateError } = await supabase.from('checkout_order_attempts').update(values).eq('id', attempt.id)
   if (updateError) return response({ error: 'database_update_failed' }, 503)
+  if (nextStatus === 'approved' && attempt.provisioning_status !== 'completed') {
+    const { data: project, error: projectError } = await supabase.from('projects').select('slug').eq('id', attempt.project_id).maybeSingle()
+    if (projectError) return response({ error: 'product_lookup_failed' }, 503)
+    if (project?.slug === 'gestao-de-projetos') {
+      try {
+        const provisioned = await provisionGestaoOrder(attempt as Record<string, unknown>, order)
+        const { error: provisionError } = await supabase.from('checkout_order_attempts').update({ provisioning_status: 'completed', provisioning_link: typeof provisioned.activationLink === 'string' ? provisioned.activationLink : null, provisioned_tenant_id: typeof provisioned.tenantId === 'string' ? provisioned.tenantId : null }).eq('id', attempt.id)
+        if (provisionError) return response({ error: 'provisioning_persistence_failed' }, 503)
+      } catch (error) {
+        console.error('gestao_provisioning_failed', error instanceof Error ? error.message : 'unknown')
+        return response({ error: error instanceof Error && error.message === 'provisioning_not_configured' ? 'provisioning_not_configured' : 'provisioning_failed' }, 503)
+      }
+    }
+  }
   return response({ received: true }, 200)
 })
