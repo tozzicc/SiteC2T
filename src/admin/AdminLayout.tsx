@@ -2,8 +2,8 @@ import { BarChart3, BadgeDollarSign, ChevronLeft, FolderKanban, Image, LayoutDas
 import { useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { Logo } from '../components/Logo'
-import { useAuth } from './AuthContext'
 import { ThemeToggle } from '../components/ThemeToggle'
+import { useAuth } from './AuthContext'
 
 const futureItems: Array<{ label: string; icon: typeof FolderKanban }> = []
 
