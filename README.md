@@ -23,3 +23,7 @@ Pendências: validar a demonstração com visitante não autenticado, conferir a
 A vitrine em `/#projetos` e `/projetos` mostra exclusivamente Agenda Essencial e Gestão de Projetos Essencial, com links para suas páginas e demonstrações. A navegação foi renomeada para “Produtos”. URLs públicas antigas no formato `/projetos/:slug` não exibem mais fichas comerciais legadas e direcionam o visitante ao catálogo Essencial. Referências aos projetos antigos na página de serviços foram retiradas.
 
 Os registros antigos permanecem no Supabase e disponíveis para administração, sem exclusão ou mudança de status; o checkout e a Agenda Essencial permanecem preservados. O objetivo é apenas controlar o conteúdo público, sem alterar dados históricos.
+
+## Ajuste de apresentação pública dos Essenciais
+
+A grade de cards de produtos duplicada foi removida da página inicial. Os produtos permanecem apresentados nos destaques individuais Agenda Essencial e Gestão de Projetos Essencial, com acesso às páginas próprias e à demonstração. A âncora `#projetos` foi transferida para o primeiro destaque; `/projetos` redireciona para a seção correspondente da página inicial. O catálogo histórico continua preservado no Supabase e no painel administrativo, sem alterações em pagamentos ou outros produtos.
