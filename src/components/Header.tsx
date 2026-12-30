@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom'
 import { Logo } from './Logo'
 import { ThemeToggle } from './ThemeToggle'
 
-const navItems = [['Início', 'inicio'], ['Soluções', 'solucoes'], ['Projetos', 'projetos'], ['Sobre', 'sobre'], ['Contato', 'contato']]
+const navItems = [['Início', 'inicio'], ['Soluções', 'solucoes'], ['Produtos', 'projetos'], ['Sobre', 'sobre'], ['Contato', 'contato']]
 
 export function Header() {
   const location = useLocation()
