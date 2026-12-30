@@ -2,7 +2,7 @@ import { ArrowUpRight, CalendarDays } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 export function AgendaEssencialTeaser() {
-  return <section className="agenda-feature-section" aria-labelledby="agenda-feature-title">
+  return <section id="projetos" className="agenda-feature-section" aria-labelledby="agenda-feature-title">
     <div className="container agenda-feature-inner">
       <div className="agenda-feature-icon"><CalendarDays size={34} /></div>
       <div>
