@@ -9,3 +9,11 @@ O projeto `gestao-de-projetos` comercializa o Gestão de Projetos Essencial por 
 Após a confirmação server-side do Mercado Pago, `mercado-pago-webhook` assina uma chamada HMAC para o backend do produto. O backend registra o pedido idempotente, provisiona a empresa, atribui a assinatura anual e retorna o fluxo seguro de convite administrativo. O retorno do navegador nunca é usado como prova de pagamento.
 
 Configuração operacional por ambiente: `GESTAO_PROVISIONING_URL` e `GESTAO_PROVISIONING_SECRET` na Edge Function; o segredo correspondente é `C2T_PROVISIONING_SECRET` no backend do Gestão. Nenhum valor real ou credencial é versionado. A migration e as funções devem ser aplicadas somente pelo processo autorizado de infraestrutura; esta execução não realizou deploy nem cobrança real.
+
+## Divulgação pública do Gestão de Projetos Essencial (30/12/2026)
+
+O Site C2T apresenta o produto em `/gestao-projetos-essencial`, com destaque na página inicial e botão `Experimentar demonstração` apontando para `https://gestao-projetos-essencial.vercel.app/demo`.
+
+A nova página é independente do catálogo antigo, que continua no Supabase e não foi removido nem alterado. A contratação online do Gestão de Projetos Essencial permanece **indisponível** até a revisão da migration comercial, publicação das Edge Functions e homologação da integração Mercado Pago. Nenhuma cobrança é iniciada pela nova página. A Agenda Essencial não foi modificada.
+
+Pendências: validar a demonstração com visitante não autenticado, conferir a API do produto, corrigir os problemas do build/backend identificados na Vercel e integrar o cadastro comercial específico no Supabase sem sobrescrever `gestao-de-projetos`.
